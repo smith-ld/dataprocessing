@@ -4,6 +4,16 @@
 
 This project utilizes Large Language Models (LLMs) to understand the best preprocessing methods for machine learning models. By having LLMs parse what types of transformations should be made for features, its recommendations are parsed and then transformations are made via a set of pre-existing selections. Machine Learning (ML) models are created and prepared for deployment, and an end-user has availability to explore hypothetical scenarios with data they input. 
 
+For details on specific architectures, see the following documents. Otherwise, continue for a broad project overview and setup guide.
+
+- [Architecture](documents/architecture.md)
+- [Data Transformations](documents/data-transformations.md)
+- [Database Schema](documents/atabase-schema.md)
+- [LLM Integration](documents/llm-integration.md)
+- [Setup Guide](documents/setup-guide.md)
+- [Workflow](documents/worklow-guide.md)
+
+
 # Setup
 The project is composed of 4 docker containers, encapsulated into a compose file.  
 
@@ -16,7 +26,7 @@ Final setup is required to have the project function. This includes:
 
 
 ## Containers
-The 4 containers are as follows
+The 4 containers are as follows:
 
 
 | Container name | Purpose                                             | Exposed ports                  | Volume (File) Mount                                  |
@@ -56,10 +66,9 @@ docker compose up -d
 3. Server
 	1. A flask server which serves the webpages, and routes to a task queue, Postgres, and Redis for data fetching and saving.
 4. Task queue, built to asynchronously conduct analysis on user's uploaded data, model training, and integrate with a LLM to send and receive queries. 
-	
 
 
-
+![](documents/automated_ml_erd.png)
 
 
 # Model Integrations
